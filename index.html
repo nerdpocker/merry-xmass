@@ -232,9 +232,10 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
   <div class="lock" id="lock" data-t="lockText"></div>
   <div id="open">
     <div class="letter">
-      <p><span data-t="letterHi"></span> <span contenteditable="true" spellcheck="false" id="n2"></span>,</p>
+      <p><span data-t="letterHi"></span></p>
       <p contenteditable="true" spellcheck="false" style="border:0" data-t="letter1"></p>
       <p contenteditable="true" spellcheck="false" style="border:0" data-t="letter2"></p>
+      <p contenteditable="true" spellcheck="false" style="border:0" data-t="letter3"></p>
       <p class="ttd"><span data-t="signoff"></span><br><span contenteditable="true" spellcheck="false" id="n3"></span></p>
     </div>
     <button class="nx show" id="toGift" data-t="toGiftBtn"></button>
@@ -310,7 +311,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
      Keep exactly 6 ornaments. {n} in "progress" is the counter. */
   var TEXT={
     toName:"Abeeiiya Mirelby",
-    fromName:"With love, Your Jenorth Sacht",
+    fromName:"Your Jenorth Sacht",
     wish:"Okay, I made you a little something.<br>Hope you like it.",
     frostHint:"Go on, wipe it off",
     skipBtn:"✦",
@@ -322,11 +323,11 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
     allLit:"All lit",
     toLetterBtn:"Open the letter",
     lockText:"There’s a letter in here for you. Light up all the ornaments first.",
-    letterHi:"To the prettiest part of my days, ",
+    letterHi:"To the prettiest part of my days,",
     letter1:"I hope you know how much I appreciate having you around. You make my days better in ways you probably don't even realize, and I'm genuinely glad to have you in my life.",
     letter2:"Just a little something from me to you, as a reminder that you're loved and appreciated more than you know.",
-    letter3:"Merry Christmas, pretty. I love you to the moon and never back"
-    signoff:"XOXO,",
+    letter3:"Merry Christmas, pretty. I love you to the moon and never back",
+    signoff:"With love,",
     toGiftBtn:"Wait, there’s more",
     giftHint:"Got you a little something. Hold the ribbon till it comes undone.",
     globeHint:"It’s a snow globe! Shake it, then tap it for some Christmas music. Tap again to stop.",
@@ -341,7 +342,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
   };
   /* ================= end of editable words ================= */
   document.querySelectorAll("[data-t]").forEach(function(e){e.innerHTML=TEXT[e.getAttribute("data-t")]});
-  $("n1").textContent=TEXT.toName;$("n2").textContent=TEXT.toName;$("n3").textContent=TEXT.fromName;
+  $("n1").textContent=TEXT.toName;$("n3").textContent=TEXT.fromName;
   $("prog").textContent=TEXT.progress.replace("{n}",0);
   $("yr").textContent=new Date().getFullYear();
   var ST=[document.querySelector(".hero"),document.querySelector("section.tree"),$("letterSec")];
@@ -350,11 +351,10 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
   $("toLetter").onclick=function(){$("lock").style.display="none";$("open").classList.add("show");go(2)};
   $("toGift").onclick=function(){$("open").classList.add("gift")};
   /* nama */
-  var ids=["n1","n2","n3"],sv={};
+  var ids=["n1","n3"],sv={};
   
   ids.forEach(function(id){var el=$(id);if(sv[id])el.textContent=sv[id];
     el.addEventListener("input",function(){
-      if(id==="n1")$("n2").textContent=el.textContent;if(id==="n2")$("n1").textContent=el.textContent;
       var o={};ids.forEach(function(k){o[k]=$(k).textContent});});});
 
   /* salju + konfeti */
